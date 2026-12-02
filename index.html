@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f36b21">
+  <title>NiagaKu Pro - Kelola Usaha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div>
+      <h1>🟠 NiagaKu</h1>
+      <p>Kelola usaha lebih mudah</p>
+    </div>
+  </header>
+
+  <main class="app-content">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+      <h2 class="section-title">Dashboard</h2>
+      <p class="section-subtitle">Ringkasan usaha Anda</p>
+
+      <div class="summary-grid">
+        <div class="summary-card orange">
+          <span>Total Omzet</span>
+          <strong id="omzet">Rp0</strong>
+        </div>
+
+        <div class="summary-card green">
+          <span>Total Keuntungan</span>
+          <strong id="keuntungan">Rp0</strong>
+        </div>
+
+        <div class="summary-card blue">
+          <span>Jumlah Produk</span>
+          <strong id="jumlahProduk">0</strong>
+        </div>
+
+        <div class="summary-card red">
+          <span>Stok Habis</span>
+          <strong id="stokHabis">0</strong>
+        </div>
+      </div>
+
+      <h3 class="section-title">Menu Utama</h3>
+
+      <div class="menu-grid">
+        <button onclick="showPage('produk')">📦 Produk</button>
+        <button onclick="showPage('penjualan')">🛒 Kasir</button>
+        <button onclick="showPage('riwayat')">📋 Riwayat</button>
+        <button onclick="showPage('laporan')">📊 Laporan</button>
+      </div>
+
+      <div class="content-card">
+        <h3 class="section-title">📈 Grafik Penjualan</h3>
+        <div id="grafikPenjualan" class="chart-container">
+          <p>Belum ada data penjualan.</p>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <h3 class="section-title">⚠️ Peringatan Stok</h3>
+        <div id="peringatanStok">
+          <p>Belum ada peringatan stok.</p>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <h3 class="section-title">Transaksi Terakhir</h3>
+        <div id="transaksiTerakhir">
+          <p>Belum ada transaksi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section id="produk" class="page">
+      <h2 class="section-title">📦 Data Produk</h2>
+      <p class="section-subtitle">Kelola barang dagangan Anda</p>
+
+      <button class="primary-btn" onclick="showForm()">
+        + Tambah Produk
+      </button>
+
+      <div id="formProduk" class="content-card" hidden>
+        <h3>Tambah Produk Baru</h3>
+
+        <label for="namaProduk">Nama Produk</label>
+        <input id="namaProduk" type="text" placeholder="Contoh: Kopi">
+
+        <label for="kategoriProduk">Kategori Produk</label>
+        <select id="kategoriProduk">
+          <option value="">Pilih kategori</option>
+          <option value="Makanan">Makanan</option>
+          <option value="Minuman">Minuman</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Elektronik">Elektronik</option>
+          <option value="Kecantikan">Kecantikan</option>
+          <option value="Kebutuhan Rumah">Kebutuhan Rumah</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+
+        <label for="hargaModal">Harga Modal</label>
+        <input id="hargaModal" type="number" min="0" placeholder="0">
+
+        <label for="hargaJual">Harga Jual</label>
+        <input id="hargaJual" type="number" min="0" placeholder="0">
+
+        <label for="stokProduk">Jumlah Stok</label>
+        <input id="stokProduk" type="number" min="0" placeholder="0">
+
+        <button class="primary-btn" onclick="simpanProduk()">
+          Simpan Produk
+        </button>
+
+        <button class="secondary-btn" onclick="tutupForm()">
+          Batal
+        </button>
+      </div>
+
+      <div class="search-area">
+        <input
+          id="cariProduk"
+          type="search"
+          placeholder="🔍 Cari nama produk..."
+          oninput="renderProduk()"
+        >
+
+        <select id="filterKategori" onchange="renderProduk()">
+          <option value="">Semua Kategori</option>
+          <option value="Makanan">Makanan</option>
+          <option value="Minuman">Minuman</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Elektronik">Elektronik</option>
+          <option value="Kecantikan">Kecantikan</option>
+          <option value="Kebutuhan Rumah">Kebutuhan Rumah</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+
+      <h3>Daftar Produk</h3>
+      <div id="daftarProduk"></div>
+    </section>
+
+    <!-- KASIR -->
+    <section id="penjualan" class="page">
+      <h2 class="section-title">🛒 Kasir</h2>
+      <p class="section-subtitle">Catat transaksi penjualan</p>
+
+      <div class="content-card">
+        <label for="pilihProduk">Pilih Produk</label>
+        <select id="pilihProduk">
+          <option value="">Pilih produk</option>
+        </select>
+
+        <label for="jumlahJual">Jumlah</label>
+        <input
+          id="jumlahJual"
+          type="number"
+          min="1"
+          value="1"
+        >
+
+        <button class="primary-btn" onclick="tambahKeranjang()">
+          + Tambah ke Keranjang
+        </button>
+      </div>
+
+      <div class="content-card">
+        <h3>Keranjang Belanja</h3>
+        <div id="keranjang">
+          <p>Keranjang masih kosong.</p>
+        </div>
+
+        <div class="total-box">
+          <span>Total Bayar</span>
+          <strong id="totalBayar">Rp0</strong>
+        </div>
+
+        <button class="primary-btn" onclick="simpanTransaksi()">
+          Simpan Transaksi
+        </button>
+      </div>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section id="riwayat" class="page">
+      <h2 class="section-title">📋 Riwayat Transaksi</h2>
+      <p class="section-subtitle">Daftar transaksi penjualan</p>
+
+      <div id="daftarRiwayat">
+        <p>Belum ada transaksi.</p>
+      </div>
+    </section>
+
+    <!-- LAPORAN -->
+    <section id="laporan" class="page">
+      <h2 class="section-title">📊 Laporan Usaha</h2>
+      <p class="section-subtitle">Pantau hasil penjualan Anda</p>
+
+      <label for="filterPeriode">Pilih Periode</label>
+      <select id="filterPeriode" onchange="updateLaporan()">
+        <option value="semua">Semua Transaksi</option>
+        <option value="hari">Hari Ini</option>
+        <option value="7hari">7 Hari Terakhir</option>
+        <option value="bulan">Bulan Ini</option>
+      </select>
+
+      <div class="summary-grid">
+        <div class="summary-card blue">
+          <span>Jumlah Transaksi</span>
+          <strong id="jumlahTransaksi">0</strong>
+        </div>
+
+        <div class="summary-card orange">
+          <span>Omzet</span>
+          <strong id="laporanOmzet">Rp0</strong>
+        </div>
+
+        <div class="summary-card green">
+          <span>Keuntungan</span>
+          <strong id="laporanUntung">Rp0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGATURAN DAN CADANGAN DATA -->
+    <section id="pengaturan" class="page">
+      <h2 class="section-title">⚙️ Pengaturan Usaha</h2>
+      <p class="section-subtitle">Identitas toko dan keamanan data</p>
+
+      <div class="content-card">
+        <h3>Identitas Toko</h3>
+
+        <label for="namaToko">Nama Toko / Usaha</label>
+        <input id="namaToko" type="text" placeholder="Nama usaha Anda">
+
+        <label for="teleponToko">Nomor WhatsApp</label>
+        <input id="teleponToko" type="tel" placeholder="08xxxxxxxxxx">
+
+        <label for="alamatToko">Alamat Toko</label>
+        <textarea id="alamatToko" placeholder="Alamat usaha Anda"></textarea>
+
+        <button class="primary-btn" onclick="simpanPengaturan()">
+          Simpan Identitas Toko
+        </button>
+      </div>
+
+      <div class="content-card">
+        <h3>💾 Cadangan Data</h3>
+        <p>
+          Simpan salinan data produk, transaksi, dan pengaturan
+          agar dapat dipulihkan jika diperlukan.
+        </p>
+
+        <button class="primary-btn" onclick="eksporData()">
+          Unduh Cadangan Data
+        </button>
+
+        <label for="fileCadangan">Pulihkan dari File Cadangan</label>
+        <input
+          id="fileCadangan"
+          type="file"
+          accept=".json,application/json"
+          onchange="imporData(event)"
+        >
+      </div>
+
+      <div class="content-card">
+        <h3>Informasi Penyimpanan</h3>
+        <p>
+          Data NiagaKu saat ini disimpan di penyimpanan lokal
+          perangkat atau browser yang digunakan.
+        </p>
+        <p>
+          Data belum tersinkronisasi ke server online.
+          Lakukan pencadangan secara berkala.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVIGASI BAWAH -->
+  
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showPage('dashboard')">
+    🏠<span>Home</span>
+  </button>
+
+  <button class="nav-btn" onclick="showPage('produk')">
+    📦<span>Produk</span>
+  </button>
+
+  <button class="nav-btn" onclick="showPage('penjualan')">
+    🛒<span>Kasir</span>
+  </button>
+
+  <button class="nav-btn" onclick="showPage('riwayat')">
+    📋<span>Riwayat</span>
+  </button>
+
+  <button class="nav-btn" onclick="showPage('laporan')">
+    📊<span>Laporan</span>
+  </button>
+
+  <button class="nav-btn" onclick="showPage('pengaturan')">
+    ⚙️<span>Pengaturan</span>
+  </button>
+</nav>
+
+  <!-- MODAL STRUK -->
+  <div id="modalStruk" class="modal-struk" hidden>
+    <div class="struk-container">
+      <div id="isiStruk"></div>
+
+      <div class="struk-actions">
+        <button class="primary-btn" onclick="window.print()">
+          Cetak / Simpan PDF
+        </button>
+
+        <button class="secondary-btn" onclick="bagikanWhatsApp()">
+          Bagikan WhatsApp
+        </button>
+
+        <button class="secondary-btn" onclick="tutupStruk()">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
