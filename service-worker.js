@@ -1,12 +1,14 @@
+const CACHE_NAME = "niagaku-v2";
 
-const CACHE_NAME = "niagaku-v1";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", function(event) {
