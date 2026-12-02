@@ -1,3 +1,4 @@
+
 // ==========================================
 // NIAGAKU PRO - SISTEM MANAJEMEN UMKM
 // ==========================================
@@ -1049,6 +1050,7 @@ document.addEventListener("DOMContentLoaded", function() {
   updateLaporan();
   muatPengaturan();
 });
+
 // AKTIFKAN SERVICE WORKER PWA
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function() {
