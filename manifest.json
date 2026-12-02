@@ -1,0 +1,13 @@
+
+{
+  "name": "NiagaKu Pro",
+  "short_name": "NiagaKu",
+  "description": "Aplikasi manajemen usaha UMKM",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf5",
+  "theme_color": "#f58220",
+  "icons": []
+}
